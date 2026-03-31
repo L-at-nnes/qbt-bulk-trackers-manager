@@ -1,0 +1,1798 @@
+<div id="qbtx-app" class="qbtx-app">
+	<style>
+		#qbtx-app {
+			--bg: #0a1119;
+			--panel: #101a26;
+			--panel-soft: #132030;
+			--line: #25384b;
+			--line-strong: #30455a;
+			--text: #e8eff7;
+			--muted: #9cb0c3;
+			--accent: #58a6ff;
+			--accent-soft: #1a3550;
+			--danger: #ff7f7f;
+			--danger-soft: #412429;
+			--ok: #4fd29f;
+			--ok-soft: #1f3f34;
+			--warn: #f1c06b;
+			--warn-soft: #45381e;
+			--chip: #1c2a39;
+			--hover: #1a2b3d;
+			--shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+			color-scheme: dark;
+			font: 13px/1.45 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+			color: var(--text);
+			background: radial-gradient(circle at top right, #162436 0%, var(--bg) 55%);
+			height: 100%;
+			box-sizing: border-box;
+			padding: 16px;
+		}
+
+		#qbtx-app * {
+			box-sizing: border-box;
+		}
+
+		.qbtx-shell {
+			background: var(--panel);
+			border: 1px solid var(--line);
+			border-radius: 10px;
+			box-shadow: var(--shadow);
+			overflow: hidden;
+			min-height: 640px;
+			display: flex;
+			flex-direction: column;
+		}
+
+		.qbtx-header {
+			padding: 14px 16px;
+			border-bottom: 1px solid var(--line);
+			background: linear-gradient(180deg, #142131 0%, #101a26 100%);
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 12px;
+			flex-wrap: wrap;
+		}
+
+		.qbtx-title {
+			font-size: 17px;
+			font-weight: 600;
+			margin: 0;
+		}
+
+		.qbtx-subtitle {
+			margin: 3px 0 0;
+			color: var(--muted);
+			font-size: 12px;
+		}
+
+		.qbtx-toolbar {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			gap: 8px;
+			padding: 12px 16px;
+			border-bottom: 1px solid var(--line);
+			background: var(--panel-soft);
+		}
+
+		.qbtx-btn,
+		.qbtx-select,
+		.qbtx-input,
+		.qbtx-textarea {
+			border: 1px solid var(--line);
+			border-radius: 8px;
+			background: #0d1722;
+			color: var(--text);
+			font: inherit;
+		}
+
+		.qbtx-btn {
+			cursor: pointer;
+			padding: 8px 12px;
+			font-weight: 600;
+			transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+		}
+
+		.qbtx-btn:hover {
+			background: var(--hover);
+			border-color: var(--line-strong);
+		}
+
+		.qbtx-btn:disabled {
+			cursor: not-allowed;
+			opacity: 0.6;
+		}
+
+		.qbtx-btn-primary {
+			background: var(--accent-soft);
+			border-color: #2f567d;
+			color: #dcecff;
+		}
+
+		.qbtx-btn-danger {
+			background: var(--danger-soft);
+			border-color: #704048;
+			color: #ffd8d8;
+		}
+
+		.qbtx-btn-success {
+			background: var(--ok-soft);
+			border-color: #2f5f4e;
+			color: #d5ffef;
+		}
+
+		.qbtx-select,
+		.qbtx-input,
+		.qbtx-textarea {
+			width: 100%;
+			padding: 8px;
+		}
+
+		.qbtx-select[multiple] {
+			min-height: 110px;
+		}
+
+		.qbtx-textarea {
+			min-height: 120px;
+			resize: vertical;
+			font-family: Consolas, "Courier New", monospace;
+			font-size: 12px;
+		}
+
+		.qbtx-select:focus,
+		.qbtx-input:focus,
+		.qbtx-textarea:focus,
+		.qbtx-btn:focus {
+			outline: none;
+			border-color: var(--accent);
+			box-shadow: 0 0 0 2px rgba(88, 166, 255, 0.2);
+		}
+
+		.qbtx-switch {
+			display: inline-flex;
+			align-items: center;
+			gap: 8px;
+			padding: 4px 0;
+			white-space: nowrap;
+			color: var(--muted);
+		}
+
+		.qbtx-tabs {
+			display: flex;
+			border-bottom: 1px solid var(--line);
+			background: var(--panel-soft);
+		}
+
+		.qbtx-tab {
+			border: 0;
+			border-right: 1px solid var(--line);
+			background: transparent;
+			padding: 10px 14px;
+			font: inherit;
+			color: var(--muted);
+			cursor: pointer;
+			font-weight: 600;
+		}
+
+		.qbtx-tab[aria-selected="true"] {
+			color: var(--text);
+			background: #1a2d41;
+		}
+
+		.qbtx-panels {
+			flex: 1;
+			min-height: 0;
+			overflow: auto;
+			padding: 14px 16px 16px;
+			background: #0d1722;
+		}
+
+		.qbtx-panel {
+			display: none;
+		}
+
+		.qbtx-panel.active {
+			display: block;
+		}
+
+		.qbtx-grid {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: 12px;
+		}
+
+		.qbtx-grid-3 {
+			display: grid;
+			grid-template-columns: repeat(3, 1fr);
+			gap: 10px;
+		}
+
+		.qbtx-card {
+			border: 1px solid var(--line);
+			border-radius: 10px;
+			background: var(--panel);
+			padding: 12px;
+		}
+
+		.qbtx-card h3 {
+			margin: 0 0 8px;
+			font-size: 13px;
+			font-weight: 700;
+			color: #c8d8ea;
+		}
+
+		.qbtx-metric-value {
+			font-size: 23px;
+			font-weight: 700;
+			line-height: 1.1;
+			margin-top: 2px;
+			color: #f1f6fd;
+		}
+
+		.qbtx-muted {
+			color: var(--muted);
+			font-size: 12px;
+		}
+
+		.qbtx-kv {
+			display: grid;
+			grid-template-columns: 130px 1fr;
+			gap: 8px;
+			align-items: center;
+		}
+
+		.qbtx-kv + .qbtx-kv {
+			margin-top: 8px;
+		}
+
+		.qbtx-table-wrap {
+			border: 1px solid var(--line);
+			border-radius: 10px;
+			overflow: auto;
+			max-height: 360px;
+			background: var(--panel);
+		}
+
+		.qbtx-table {
+			width: 100%;
+			border-collapse: collapse;
+			font-size: 12px;
+		}
+
+		.qbtx-table th,
+		.qbtx-table td {
+			border-bottom: 1px solid #213246;
+			padding: 7px 9px;
+			text-align: left;
+			vertical-align: top;
+		}
+
+		.qbtx-table th {
+			position: sticky;
+			top: 0;
+			background: #142232;
+			z-index: 1;
+			font-weight: 700;
+			color: #c5d8ec;
+		}
+
+		.qbtx-pill {
+			display: inline-block;
+			border-radius: 20px;
+			padding: 2px 8px;
+			font-size: 11px;
+			font-weight: 600;
+			background: var(--chip);
+			color: #c3d3e4;
+		}
+
+		.qbtx-pill.impact {
+			background: #1f3f34;
+			color: #b3f3d8;
+		}
+
+		.qbtx-pill.none {
+			background: #1a2736;
+			color: #8ea3b8;
+		}
+
+		.qbtx-log-controls {
+			display: flex;
+			gap: 8px;
+			margin-bottom: 8px;
+		}
+
+		.qbtx-log-list {
+			border: 1px solid var(--line);
+			border-radius: 10px;
+			background: #0d1722;
+			height: 360px;
+			overflow: auto;
+			padding: 8px;
+			font-family: Consolas, "Courier New", monospace;
+			font-size: 12px;
+		}
+
+		.qbtx-log-line {
+			border-left: 4px solid #47617c;
+			background: #101c2a;
+			padding: 6px 8px;
+			margin-bottom: 6px;
+			border-radius: 6px;
+			white-space: pre-wrap;
+			word-break: break-word;
+		}
+
+		.qbtx-log-line.info {
+			border-left-color: #7fa9d4;
+		}
+
+		.qbtx-log-line.success {
+			border-left-color: #57d8a7;
+		}
+
+		.qbtx-log-line.warn {
+			border-left-color: #e6b85f;
+		}
+
+		.qbtx-log-line.error {
+			border-left-color: #ff8a8a;
+			background: #382126;
+		}
+
+		.qbtx-flex {
+			display: flex;
+			gap: 8px;
+			align-items: center;
+			flex-wrap: wrap;
+		}
+
+		.qbtx-progress-grid {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: 10px;
+		}
+
+		.qbtx-progress-block {
+			border: 1px solid var(--line);
+			border-radius: 8px;
+			padding: 10px;
+			background: var(--panel-soft);
+		}
+
+		.qbtx-progress-head {
+			display: flex;
+			justify-content: space-between;
+			gap: 8px;
+			font-size: 12px;
+			font-weight: 700;
+			color: #c7d9ed;
+		}
+
+		.qbtx-progress-bar {
+			margin-top: 7px;
+			height: 8px;
+			border-radius: 999px;
+			overflow: hidden;
+			background: #1e3145;
+		}
+
+		.qbtx-progress-fill {
+			height: 100%;
+			width: 0%;
+			transition: width 0.2s ease;
+		}
+
+		.qbtx-progress-fill.preview {
+			background: linear-gradient(90deg, #69b3ff 0%, #2f6ca7 100%);
+		}
+
+		.qbtx-progress-fill.execute {
+			background: linear-gradient(90deg, #58d6a5 0%, #2f8a64 100%);
+		}
+
+		#qbtx-app ::-webkit-scrollbar {
+			width: 10px;
+			height: 10px;
+		}
+
+		#qbtx-app ::-webkit-scrollbar-thumb {
+			background: #2b4258;
+			border-radius: 999px;
+		}
+
+		#qbtx-app ::-webkit-scrollbar-track {
+			background: #0f1a27;
+		}
+
+		@media (max-width: 920px) {
+			#qbtx-app {
+				padding: 10px;
+			}
+
+			.qbtx-grid,
+			.qbtx-grid-3,
+			.qbtx-progress-grid {
+				grid-template-columns: 1fr;
+			}
+
+			.qbtx-kv {
+				grid-template-columns: 1fr;
+			}
+		}
+	</style>
+
+	<div class="qbtx-shell">
+		<header class="qbtx-header">
+			<div>
+				<h1 class="qbtx-title">qBittorrent Trackers Toolbox</h1>
+				<p class="qbtx-subtitle">Bulk add, remove, replace and preview tracker operations with safe execution controls.</p>
+			</div>
+			<div class="qbtx-switch">
+				<input id="qbtx-preview-mode" type="checkbox" checked />
+				<label for="qbtx-preview-mode">Preview mode (no API write)</label>
+			</div>
+		</header>
+
+		<div class="qbtx-toolbar">
+			<button id="qbtx-refresh" class="qbtx-btn qbtx-btn-success">Refresh catalog</button>
+			<select id="qbtx-operation" class="qbtx-select" style="width: 190px;">
+				<option value="add">Add trackers</option>
+				<option value="remove">Remove trackers</option>
+				<option value="replace">Replace trackers</option>
+				<option value="dedupe">Deduplicate trackers</option>
+			</select>
+			<button id="qbtx-build-preview" class="qbtx-btn">Build preview</button>
+			<button id="qbtx-execute" class="qbtx-btn qbtx-btn-primary">Execute current operation</button>
+			<span id="qbtx-status" class="qbtx-muted">Initializing...</span>
+		</div>
+
+		<div class="qbtx-tabs" role="tablist" aria-label="Toolbox tabs">
+			<button class="qbtx-tab" data-tab="actions" role="tab" aria-selected="true">Actions</button>
+			<button class="qbtx-tab" data-tab="preview" role="tab" aria-selected="false">Preview</button>
+			<button class="qbtx-tab" data-tab="logs" role="tab" aria-selected="false">Logs</button>
+		</div>
+
+		<div class="qbtx-panels">
+			<section id="qbtx-panel-actions" class="qbtx-panel active" role="tabpanel">
+				<div class="qbtx-grid-3" style="margin-bottom: 12px;">
+					<div class="qbtx-card">
+						<h3>Total torrents</h3>
+						<div id="qbtx-metric-torrents" class="qbtx-metric-value">0</div>
+					</div>
+					<div class="qbtx-card">
+						<h3>Targeted torrents</h3>
+						<div id="qbtx-metric-targeted" class="qbtx-metric-value">0</div>
+					</div>
+					<div class="qbtx-card">
+						<h3>Distinct trackers</h3>
+						<div id="qbtx-metric-trackers" class="qbtx-metric-value">0</div>
+					</div>
+				</div>
+
+				<div class="qbtx-grid">
+					<div class="qbtx-card">
+						<h3>Filters</h3>
+						<div class="qbtx-kv">
+							<label for="qbtx-categories">Categories</label>
+							<select id="qbtx-categories" class="qbtx-select" multiple></select>
+						</div>
+						<div class="qbtx-kv">
+							<label for="qbtx-tags">Tags</label>
+							<select id="qbtx-tags" class="qbtx-select" multiple></select>
+						</div>
+						<div class="qbtx-kv">
+							<label for="qbtx-tracker-contains">Tracker contains</label>
+							<input id="qbtx-tracker-contains" class="qbtx-input" type="text" placeholder="tracker.example.org" />
+						</div>
+						<p class="qbtx-muted" style="margin: 10px 0 0;">Leave filters empty to target all torrents.</p>
+					</div>
+
+					<div class="qbtx-card">
+						<h3>Tracker payload</h3>
+						<label for="qbtx-trackers-old">Old trackers (remove/replace source, one per line)</label>
+						<textarea id="qbtx-trackers-old" class="qbtx-textarea" placeholder="udp://old-tracker.org:6969/announce"></textarea>
+						<label for="qbtx-trackers-new" style="margin-top: 8px; display: block;">New trackers (add/replace target, one per line)</label>
+						<textarea id="qbtx-trackers-new" class="qbtx-textarea" placeholder="udp://new-tracker.org:6969/announce"></textarea>
+						<p class="qbtx-muted" style="margin: 10px 0 0;">Supported schemes: http, https, udp, ws, wss.</p>
+					</div>
+				</div>
+
+				<div class="qbtx-card" style="margin-top: 12px;">
+					<h3>Presets</h3>
+					<div class="qbtx-flex">
+						<input id="qbtx-preset-name" class="qbtx-input" type="text" style="width: 220px;" placeholder="Preset name" />
+						<button id="qbtx-preset-save" class="qbtx-btn">Save preset</button>
+						<select id="qbtx-preset-list" class="qbtx-select" style="width: 260px;"></select>
+						<button id="qbtx-preset-load" class="qbtx-btn">Load</button>
+						<button id="qbtx-preset-delete" class="qbtx-btn qbtx-btn-danger">Delete</button>
+					</div>
+					<p class="qbtx-muted" style="margin: 8px 0 0;">Presets are stored locally in your browser profile.</p>
+				</div>
+
+				<div class="qbtx-card" style="margin-top: 12px;">
+					<h3>Batch progress</h3>
+					<div class="qbtx-progress-grid">
+						<div class="qbtx-progress-block">
+							<div class="qbtx-progress-head">
+								<span>Preview</span>
+								<span id="qbtx-preview-progress-text">0/0 batches</span>
+							</div>
+							<div class="qbtx-progress-bar">
+								<div id="qbtx-preview-progress-fill" class="qbtx-progress-fill preview"></div>
+							</div>
+							<div id="qbtx-preview-progress-meta" class="qbtx-muted" style="margin-top: 8px;">Idle</div>
+						</div>
+
+						<div class="qbtx-progress-block">
+							<div class="qbtx-progress-head">
+								<span>Execution</span>
+								<span id="qbtx-execute-progress-text">0/0 batches</span>
+							</div>
+							<div class="qbtx-progress-bar">
+								<div id="qbtx-execute-progress-fill" class="qbtx-progress-fill execute"></div>
+							</div>
+							<div id="qbtx-execute-progress-meta" class="qbtx-muted" style="margin-top: 8px;">Idle</div>
+						</div>
+					</div>
+					<p id="qbtx-progress-last" class="qbtx-muted" style="margin: 10px 0 0;">No batch executed yet.</p>
+				</div>
+			</section>
+
+			<section id="qbtx-panel-preview" class="qbtx-panel" role="tabpanel">
+				<div class="qbtx-card" style="margin-bottom: 12px;">
+					<h3>Preview summary</h3>
+					<div id="qbtx-preview-summary" class="qbtx-muted">No preview generated yet.</div>
+					<div style="margin-top: 8px;" class="qbtx-switch">
+						<input id="qbtx-preview-impacted-only" type="checkbox" checked />
+						<label for="qbtx-preview-impacted-only">Show impacted torrents only</label>
+					</div>
+				</div>
+
+				<div class="qbtx-table-wrap">
+					<table class="qbtx-table" id="qbtx-preview-table">
+						<thead>
+							<tr>
+								<th>Name</th>
+								<th>Category</th>
+								<th>Tags</th>
+								<th>Current trackers</th>
+								<th>Will add</th>
+								<th>Will remove</th>
+							</tr>
+						</thead>
+						<tbody></tbody>
+					</table>
+				</div>
+			</section>
+
+			<section id="qbtx-panel-logs" class="qbtx-panel" role="tabpanel">
+				<div class="qbtx-log-controls">
+					<button id="qbtx-log-clear" class="qbtx-btn">Clear logs</button>
+					<button id="qbtx-log-export" class="qbtx-btn">Export logs</button>
+				</div>
+				<div id="qbtx-log-list" class="qbtx-log-list"></div>
+			</section>
+		</div>
+	</div>
+
+	<script>
+		(function () {
+			'use strict';
+
+			var API_BASE = '/api/v2';
+			var PREVIEW_BATCH_SIZE = 25;
+			var ADD_BATCH_SIZE = 64;
+			var REMOVE_BATCH_SIZE = 40;
+			var DEDUPE_ADD_BATCH_SIZE = 30;
+			var INVALID_TRACKERS = {
+				'** [DHT] **': true,
+				'** [PeX] **': true,
+				'** [LSD] **': true,
+			};
+
+			var PRESET_KEY = 'qbt.trackers.toolbox.presets.v1';
+			var state = {
+				torrents: [],
+				categories: [],
+				tags: [],
+				trackerCache: new Map(),
+				logs: [],
+				previewRows: [],
+				selectedCategories: new Set(),
+				selectedTags: new Set(),
+				trackerContains: '',
+				previewMode: true,
+				busy: false,
+				liveRefreshTimer: null,
+				liveRefreshToken: 0,
+				lastValidationMessage: '',
+				progress: {
+					preview: {
+						totalBatches: 0,
+						doneBatches: 0,
+						totalItems: 0,
+						doneItems: 0,
+						phase: 'Idle',
+						startedAt: 0,
+					},
+					execute: {
+						totalBatches: 0,
+						doneBatches: 0,
+						totalItems: 0,
+						doneItems: 0,
+						phase: 'Idle',
+						startedAt: 0,
+					},
+					lastBatchMessage: 'No batch executed yet.',
+				},
+			};
+
+			var ui = {
+				status: document.getElementById('qbtx-status'),
+				categories: document.getElementById('qbtx-categories'),
+				tags: document.getElementById('qbtx-tags'),
+				trackerContains: document.getElementById('qbtx-tracker-contains'),
+				oldTrackers: document.getElementById('qbtx-trackers-old'),
+				newTrackers: document.getElementById('qbtx-trackers-new'),
+				operation: document.getElementById('qbtx-operation'),
+				previewMode: document.getElementById('qbtx-preview-mode'),
+				previewSummary: document.getElementById('qbtx-preview-summary'),
+				previewTableBody: document.querySelector('#qbtx-preview-table tbody'),
+				previewImpactedOnly: document.getElementById('qbtx-preview-impacted-only'),
+				metricTorrents: document.getElementById('qbtx-metric-torrents'),
+				metricTargeted: document.getElementById('qbtx-metric-targeted'),
+				metricTrackers: document.getElementById('qbtx-metric-trackers'),
+				logList: document.getElementById('qbtx-log-list'),
+				presetName: document.getElementById('qbtx-preset-name'),
+				presetList: document.getElementById('qbtx-preset-list'),
+				previewProgressText: document.getElementById('qbtx-preview-progress-text'),
+				previewProgressFill: document.getElementById('qbtx-preview-progress-fill'),
+				previewProgressMeta: document.getElementById('qbtx-preview-progress-meta'),
+				executeProgressText: document.getElementById('qbtx-execute-progress-text'),
+				executeProgressFill: document.getElementById('qbtx-execute-progress-fill'),
+				executeProgressMeta: document.getElementById('qbtx-execute-progress-meta'),
+				progressLast: document.getElementById('qbtx-progress-last'),
+			};
+
+			function nowTime() {
+				return new Date().toLocaleTimeString();
+			}
+
+			function setStatus(message) {
+				ui.status.textContent = message;
+			}
+
+			function setBusy(isBusy) {
+				state.busy = isBusy;
+				var buttons = document.querySelectorAll('.qbtx-btn');
+				buttons.forEach(function (button) {
+					if (button.id === 'qbtx-log-export' || button.id === 'qbtx-log-clear') {
+						return;
+					}
+					button.disabled = isBusy;
+				});
+			}
+
+			function countBatches(totalItems, batchSize) {
+				if (totalItems <= 0) {
+					return 0;
+				}
+				return Math.ceil(totalItems / batchSize);
+			}
+
+			function elapsedSeconds(startedAt) {
+				if (!startedAt) {
+					return 0;
+				}
+				return Math.max(0, Math.round((Date.now() - startedAt) / 1000));
+			}
+
+			function clampPercent(value) {
+				if (!Number.isFinite(value)) {
+					return 0;
+				}
+				if (value < 0) {
+					return 0;
+				}
+				if (value > 100) {
+					return 100;
+				}
+				return value;
+			}
+
+			function formatProgressMeta(part) {
+				var elapsed = elapsedSeconds(part.startedAt);
+				return (
+					part.phase +
+					' | Items: ' +
+					part.doneItems +
+					'/' +
+					part.totalItems +
+					' | Elapsed: ' +
+					elapsed +
+					's'
+				);
+			}
+
+			function renderProgress() {
+				var preview = state.progress.preview;
+				var execute = state.progress.execute;
+
+				var previewPercent = preview.totalBatches
+					? Math.round((preview.doneBatches / preview.totalBatches) * 100)
+					: 0;
+				var executePercent = execute.totalBatches
+					? Math.round((execute.doneBatches / execute.totalBatches) * 100)
+					: 0;
+
+				ui.previewProgressText.textContent =
+					preview.doneBatches + '/' + preview.totalBatches + ' batches';
+				ui.previewProgressFill.style.width = clampPercent(previewPercent) + '%';
+				ui.previewProgressMeta.textContent = formatProgressMeta(preview);
+
+				ui.executeProgressText.textContent =
+					execute.doneBatches + '/' + execute.totalBatches + ' batches';
+				ui.executeProgressFill.style.width = clampPercent(executePercent) + '%';
+				ui.executeProgressMeta.textContent = formatProgressMeta(execute);
+
+				ui.progressLast.textContent = state.progress.lastBatchMessage;
+			}
+
+			function startProgress(kind, totalItems, totalBatches, phase) {
+				state.progress[kind] = {
+					totalBatches: totalBatches,
+					doneBatches: 0,
+					totalItems: totalItems,
+					doneItems: 0,
+					phase: phase,
+					startedAt: Date.now(),
+				};
+				renderProgress();
+			}
+
+			function advanceProgress(kind, batchItems, phase, detailMessage) {
+				var progress = state.progress[kind];
+				progress.doneBatches = Math.min(progress.totalBatches, progress.doneBatches + 1);
+				progress.doneItems = Math.min(progress.totalItems, progress.doneItems + batchItems);
+				progress.phase = phase;
+				if (detailMessage) {
+					state.progress.lastBatchMessage = detailMessage;
+				}
+				renderProgress();
+			}
+
+			function completeProgress(kind, phase) {
+				var progress = state.progress[kind];
+				progress.doneBatches = progress.totalBatches;
+				progress.doneItems = progress.totalItems;
+				progress.phase = phase;
+				renderProgress();
+			}
+
+			function pushLog(level, message) {
+				var item = {
+					level: level,
+					message: message,
+					time: nowTime(),
+				};
+				state.logs.unshift(item);
+				if (state.logs.length > 300) {
+					state.logs.length = 300;
+				}
+				renderLogs();
+
+				var fullMessage = '[qbt-trackers-toolbox][' + level + '] ' + message;
+				if (level === 'error') {
+					console.error(fullMessage);
+				} else if (level === 'warn') {
+					console.warn(fullMessage);
+				} else {
+					console.log(fullMessage);
+				}
+			}
+
+			async function apiGet(path, params) {
+				var query = params ? new URLSearchParams(params).toString() : '';
+				var url = API_BASE + path + (query ? '?' + query : '');
+				var response = await fetch(url, {
+					method: 'GET',
+					credentials: 'same-origin',
+					headers: { Accept: 'application/json, text/plain, */*' },
+				});
+
+				if (!response.ok) {
+					throw new Error('GET ' + path + ' failed with status ' + response.status);
+				}
+
+				var text = await response.text();
+				try {
+					return JSON.parse(text);
+				} catch (_) {
+					return text;
+				}
+			}
+
+			async function apiPost(path, body) {
+				var payload = new URLSearchParams();
+				Object.keys(body || {}).forEach(function (key) {
+					payload.append(key, body[key] == null ? '' : String(body[key]));
+				});
+
+				var response = await fetch(API_BASE + path, {
+					method: 'POST',
+					credentials: 'same-origin',
+					headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' },
+					body: payload.toString(),
+				});
+
+				if (!response.ok) {
+					throw new Error('POST ' + path + ' failed with status ' + response.status);
+				}
+
+				var text = await response.text();
+				var normalized = (text || '').trim().toLowerCase();
+				if (normalized === 'fails.' || normalized === 'fail' || normalized === 'error') {
+					throw new Error('POST ' + path + ' returned failure: ' + (text || 'empty response'));
+				}
+				return text;
+			}
+
+			function parseTrackersInput(value) {
+				var seen = {};
+				return (value || '')
+					.split(/\r?\n|\|/)
+					.map(function (line) {
+						return line.trim();
+					})
+					.filter(function (line) {
+						return /^(https?|udp|wss?):\/\//i.test(line);
+					})
+					.filter(function (line) {
+						var key = line.toLowerCase();
+						if (seen[key]) {
+							return false;
+						}
+						seen[key] = true;
+						return true;
+					});
+			}
+
+			function selectedValues(selectElement) {
+				return new Set(
+					Array.prototype.slice
+						.call(selectElement.selectedOptions || [])
+						.map(function (option) {
+							return option.value;
+						})
+						.filter(function (value) {
+							return value !== '';
+						})
+				);
+			}
+
+			function renderSelect(selectElement, values, emptyLabel) {
+				selectElement.innerHTML = '';
+				values.forEach(function (value) {
+					var option = document.createElement('option');
+					option.value = value;
+					option.textContent = value || emptyLabel;
+					selectElement.appendChild(option);
+				});
+			}
+
+			async function getTrackersForHash(hash) {
+				if (state.trackerCache.has(hash)) {
+					return state.trackerCache.get(hash);
+				}
+
+				var data = await apiGet('/torrents/trackers', { hash: hash });
+				var urls = (Array.isArray(data) ? data : [])
+					.map(function (row) {
+						return row && row.url;
+					})
+					.filter(function (url) {
+						return typeof url === 'string' && !INVALID_TRACKERS[url];
+					});
+
+				state.trackerCache.set(hash, urls);
+				return urls;
+			}
+
+			function toChunks(array, size) {
+				var out = [];
+				for (var i = 0; i < array.length; i += size) {
+					out.push(array.slice(i, i + size));
+				}
+				return out;
+			}
+
+			async function getMatchingTorrents() {
+				var trackerNeedle = (state.trackerContains || '').trim().toLowerCase();
+
+				var byFilters = state.torrents.filter(function (torrent) {
+					var categoryMatch =
+						state.selectedCategories.size === 0 || state.selectedCategories.has(torrent.category || '');
+					var tags = String(torrent.tags || '')
+						.split(',')
+						.map(function (item) {
+							return item.trim();
+						})
+						.filter(Boolean);
+					var tagMatch =
+						state.selectedTags.size === 0 ||
+						tags.some(function (tag) {
+							return state.selectedTags.has(tag);
+						});
+					return categoryMatch && tagMatch;
+				});
+
+				if (!trackerNeedle) {
+					return byFilters;
+				}
+
+				var output = [];
+				for (var i = 0; i < byFilters.length; i++) {
+					var torrent = byFilters[i];
+					var trackers = await getTrackersForHash(torrent.hash);
+					var found = trackers.some(function (url) {
+						return url.toLowerCase().indexOf(trackerNeedle) !== -1;
+					});
+					if (found) {
+						output.push(torrent);
+					}
+				}
+
+				return output;
+			}
+
+			function getOperationValidationError(action, oldTrackers, newTrackers) {
+				if ((action === 'remove' || action === 'replace') && oldTrackers.length === 0) {
+					return 'Old trackers list is required for remove/replace operations.';
+				}
+				if ((action === 'add' || action === 'replace') && newTrackers.length === 0) {
+					return 'New trackers list is required for add/replace operations.';
+				}
+				return '';
+			}
+
+			function setPreviewPendingSummary(action, matchingCount, message) {
+				ui.previewSummary.textContent =
+					'Operation: ' +
+					action.toUpperCase() +
+					' | Targeted torrents: ' +
+					matchingCount +
+					' | Impacted torrents: pending input | Preview mode: ' +
+					(state.previewMode ? 'ON' : 'OFF') +
+					' | Pending input: ' +
+					message;
+			}
+
+			function scheduleLivePreview(reason) {
+				if (state.liveRefreshTimer) {
+					clearTimeout(state.liveRefreshTimer);
+				}
+
+				var token = ++state.liveRefreshToken;
+				state.liveRefreshTimer = setTimeout(async function () {
+					if (token !== state.liveRefreshToken || state.busy) {
+						return;
+					}
+
+					try {
+						await buildPreview({
+							strictValidation: false,
+							silent: true,
+							source: reason || 'live',
+						});
+						setStatus('Live preview updated');
+					} catch (error) {
+						pushLog('warn', 'Live preview update failed: ' + error.message);
+					}
+				}, 320);
+			}
+
+			function analyzeTorrentImpact(action, trackers, oldTrackers, newTrackers) {
+				var lowerCurrent = {};
+				trackers.forEach(function (url) {
+					lowerCurrent[url.toLowerCase()] = true;
+				});
+
+				var toAdd = [];
+				var toRemove = [];
+
+				if (action === 'add') {
+					toAdd = newTrackers.filter(function (candidate) {
+						return !lowerCurrent[candidate.toLowerCase()];
+					});
+				}
+
+				if (action === 'remove' || action === 'replace') {
+					toRemove = trackers.filter(function (current) {
+						var lower = current.toLowerCase();
+						return oldTrackers.some(function (needle) {
+							return lower.indexOf(needle.toLowerCase()) !== -1 || current === needle;
+						});
+					});
+				}
+
+				if (action === 'replace') {
+					toAdd = newTrackers.filter(function (candidate) {
+						return !lowerCurrent[candidate.toLowerCase()];
+					});
+				}
+
+				if (action === 'dedupe') {
+					var seen = {};
+					var duplicates = {};
+					trackers.forEach(function (url) {
+						var key = url.toLowerCase();
+						if (seen[key]) {
+							duplicates[key] = url;
+						} else {
+							seen[key] = true;
+						}
+					});
+					toRemove = Object.keys(duplicates).map(function (key) {
+						return duplicates[key];
+					});
+					toAdd = toRemove.slice();
+				}
+
+				return { toAdd: toAdd, toRemove: toRemove };
+			}
+
+			async function buildPreview(options) {
+				options = options || {};
+				var strictValidation = options.strictValidation !== false;
+				var silent = !!options.silent;
+				var source = options.source || 'manual';
+
+				var action = ui.operation.value;
+				var oldTrackers = parseTrackersInput(ui.oldTrackers.value);
+				var newTrackers = parseTrackersInput(ui.newTrackers.value);
+				var validationError = getOperationValidationError(action, oldTrackers, newTrackers);
+
+				var matching = await getMatchingTorrents();
+				ui.metricTargeted.textContent = String(matching.length);
+
+				if (validationError) {
+					state.previewRows = [];
+					ui.metricTrackers.textContent = '0';
+					setPreviewPendingSummary(action, matching.length, validationError);
+					renderPreviewTable();
+
+					startProgress('preview', matching.length, 0, 'Waiting for required inputs');
+					completeProgress('preview', 'Waiting for required inputs');
+
+					if (!silent && state.lastValidationMessage !== validationError) {
+						pushLog('warn', validationError);
+						state.lastValidationMessage = validationError;
+					}
+
+					if (strictValidation) {
+						throw new Error(validationError);
+					}
+
+					if (!silent) {
+						setStatus('Preview pending required input');
+					}
+					return {
+						pendingInput: true,
+						validationError: validationError,
+						targetedCount: matching.length,
+					};
+				}
+
+				state.lastValidationMessage = '';
+				var previewChunks = toChunks(matching, PREVIEW_BATCH_SIZE);
+				startProgress('preview', matching.length, previewChunks.length, 'Preparing preview batches');
+
+				var previewRows = [];
+				var distinctTrackerMap = {};
+
+				for (var i = 0; i < previewChunks.length; i++) {
+					var chunk = previewChunks[i];
+					for (var j = 0; j < chunk.length; j++) {
+						var torrent = chunk[j];
+						var currentTrackers = await getTrackersForHash(torrent.hash);
+
+						currentTrackers.forEach(function (url) {
+							distinctTrackerMap[url.toLowerCase()] = true;
+						});
+
+						var impact = analyzeTorrentImpact(action, currentTrackers, oldTrackers, newTrackers);
+						previewRows.push({
+							hash: torrent.hash,
+							name: torrent.name,
+							category: torrent.category || '(no category)',
+							tags: torrent.tags || '',
+							currentCount: currentTrackers.length,
+							toAdd: impact.toAdd,
+							toRemove: impact.toRemove,
+						});
+					}
+
+					var previewBatchLabel =
+						'Preview batch ' +
+						(i + 1) +
+						'/' +
+						previewChunks.length +
+						' completed (' +
+						chunk.length +
+						' torrents).';
+					advanceProgress('preview', chunk.length, 'Analyzing torrent trackers', previewBatchLabel);
+					if (!silent) {
+						setStatus('Building preview batch ' + (i + 1) + '/' + previewChunks.length + '...');
+						pushLog('info', previewBatchLabel);
+					}
+				}
+
+				completeProgress('preview', 'Preview completed');
+
+				state.previewRows = previewRows;
+				ui.metricTorrents.textContent = String(state.torrents.length);
+				ui.metricTargeted.textContent = String(previewRows.length);
+				ui.metricTrackers.textContent = String(Object.keys(distinctTrackerMap).length);
+
+				var impactedCount = previewRows.filter(function (row) {
+					return row.toAdd.length > 0 || row.toRemove.length > 0;
+				}).length;
+
+				ui.previewSummary.textContent =
+					'Operation: ' +
+					action.toUpperCase() +
+					' | Targeted torrents: ' +
+					previewRows.length +
+					' | Impacted torrents: ' +
+					impactedCount +
+					' | Preview mode: ' +
+					(state.previewMode ? 'ON' : 'OFF') +
+					' | Source: ' +
+					source;
+
+				renderPreviewTable();
+				return {
+					pendingInput: false,
+					targetedCount: previewRows.length,
+					impactedCount: impactedCount,
+				};
+			}
+
+			function renderPreviewTable() {
+				var impactedOnly = ui.previewImpactedOnly.checked;
+				ui.previewTableBody.innerHTML = '';
+
+				var rows = state.previewRows.filter(function (row) {
+					if (!impactedOnly) {
+						return true;
+					}
+					return row.toAdd.length > 0 || row.toRemove.length > 0;
+				});
+
+				if (rows.length === 0) {
+					var emptyRow = document.createElement('tr');
+					var cell = document.createElement('td');
+					cell.colSpan = 6;
+					cell.className = 'qbtx-muted';
+					cell.textContent = 'No rows to display. Build a preview or disable impacted-only filter.';
+					emptyRow.appendChild(cell);
+					ui.previewTableBody.appendChild(emptyRow);
+					return;
+				}
+
+				rows.forEach(function (row) {
+					var tr = document.createElement('tr');
+
+					function addCell(text) {
+						var td = document.createElement('td');
+						td.textContent = text;
+						tr.appendChild(td);
+						return td;
+					}
+
+					addCell(row.name);
+					addCell(row.category);
+					addCell(row.tags);
+					addCell(String(row.currentCount));
+
+					var addCellNode = document.createElement('td');
+					var addPill = document.createElement('span');
+					addPill.className = 'qbtx-pill ' + (row.toAdd.length > 0 ? 'impact' : 'none');
+					addPill.textContent = String(row.toAdd.length);
+					addCellNode.appendChild(addPill);
+					tr.appendChild(addCellNode);
+
+					var removeCellNode = document.createElement('td');
+					var removePill = document.createElement('span');
+					removePill.className = 'qbtx-pill ' + (row.toRemove.length > 0 ? 'impact' : 'none');
+					removePill.textContent = String(row.toRemove.length);
+					removeCellNode.appendChild(removePill);
+					tr.appendChild(removeCellNode);
+
+					ui.previewTableBody.appendChild(tr);
+				});
+			}
+
+			async function addTrackersToTorrents(rows, trackers, reportBatch) {
+				var hashes = rows.map(function (row) {
+					return row.hash;
+				});
+				var chunks = toChunks(hashes, ADD_BATCH_SIZE);
+				var payload = trackers.join('\n');
+
+				for (var i = 0; i < chunks.length; i++) {
+					var group = chunks[i];
+					try {
+						await apiPost('/torrents/addTrackers', {
+							hashes: group.join('|'),
+							urls: payload,
+						});
+					} catch (error) {
+						pushLog('warn',
+							'Bulk add failed for ' + group.length + ' torrents, falling back to per-torrent mode: ' + error.message
+						);
+						for (var j = 0; j < group.length; j++) {
+							var hash = group[j];
+							var done = false;
+							try {
+								await apiPost('/torrents/addTrackers', { hashes: hash, urls: payload });
+								done = true;
+							} catch (_) {
+								done = false;
+							}
+							if (!done) {
+								await apiPost('/torrents/addTrackers', { hash: hash, urls: payload });
+							}
+						}
+					}
+
+					if (typeof reportBatch === 'function') {
+						reportBatch({
+							phase: 'Add trackers',
+							localBatchIndex: i + 1,
+							localBatchCount: chunks.length,
+							batchItems: group.length,
+						});
+					}
+				}
+			}
+
+			async function removeTrackers(rows, reportBatch) {
+				var actionableRows = rows.filter(function (row) {
+					return row.toRemove.length > 0;
+				});
+				var chunks = toChunks(actionableRows, REMOVE_BATCH_SIZE);
+
+				for (var i = 0; i < chunks.length; i++) {
+					var chunk = chunks[i];
+					for (var j = 0; j < chunk.length; j++) {
+						var row = chunk[j];
+						await apiPost('/torrents/removeTrackers', {
+							hash: row.hash,
+							urls: row.toRemove.join('|'),
+						});
+						state.trackerCache.delete(row.hash);
+					}
+
+					if (typeof reportBatch === 'function') {
+						reportBatch({
+							phase: 'Remove trackers',
+							localBatchIndex: i + 1,
+							localBatchCount: chunks.length,
+							batchItems: chunk.length,
+						});
+					}
+				}
+			}
+
+			async function addTrackersPerRow(rows, reportBatch) {
+				var actionableRows = rows.filter(function (row) {
+					return row.toAdd.length > 0;
+				});
+				var chunks = toChunks(actionableRows, DEDUPE_ADD_BATCH_SIZE);
+
+				for (var i = 0; i < chunks.length; i++) {
+					var chunk = chunks[i];
+					for (var j = 0; j < chunk.length; j++) {
+						var row = chunk[j];
+						await addTrackersToTorrents([row], row.toAdd);
+					}
+
+					if (typeof reportBatch === 'function') {
+						reportBatch({
+							phase: 'Restore deduplicated trackers',
+							localBatchIndex: i + 1,
+							localBatchCount: chunks.length,
+							batchItems: chunk.length,
+						});
+					}
+				}
+			}
+
+			function createExecutionPlan(action, impactedRows) {
+				var removeRows = impactedRows.filter(function (row) {
+					return row.toRemove.length > 0;
+				});
+				var addRows = impactedRows.filter(function (row) {
+					return row.toAdd.length > 0;
+				});
+
+				if (action === 'add') {
+					return {
+						totalItems: addRows.length,
+						totalBatches: countBatches(addRows.length, ADD_BATCH_SIZE),
+						description: 'Add only',
+					};
+				}
+
+				if (action === 'remove') {
+					return {
+						totalItems: removeRows.length,
+						totalBatches: countBatches(removeRows.length, REMOVE_BATCH_SIZE),
+						description: 'Remove only',
+					};
+				}
+
+				if (action === 'replace') {
+					return {
+						totalItems: removeRows.length + addRows.length,
+						totalBatches:
+							countBatches(removeRows.length, REMOVE_BATCH_SIZE) +
+							countBatches(addRows.length, ADD_BATCH_SIZE),
+						description: 'Remove then add',
+					};
+				}
+
+				return {
+					totalItems: removeRows.length + addRows.length,
+					totalBatches:
+						countBatches(removeRows.length, REMOVE_BATCH_SIZE) +
+						countBatches(addRows.length, DEDUPE_ADD_BATCH_SIZE),
+					description: 'Deduplicate',
+				};
+			}
+
+			async function executeOperation() {
+				try {
+					await buildPreview({ strictValidation: true, silent: true, source: 'execute' });
+				} catch (error) {
+					pushLog('error', error.message);
+					setStatus('Execution aborted: invalid operation input');
+					return;
+				}
+
+				var action = ui.operation.value;
+				var oldTrackers = parseTrackersInput(ui.oldTrackers.value);
+				var newTrackers = parseTrackersInput(ui.newTrackers.value);
+				var impactedRows = state.previewRows.filter(function (row) {
+					return row.toAdd.length > 0 || row.toRemove.length > 0;
+				});
+
+				if (impactedRows.length === 0) {
+					pushLog('warn', 'Nothing to execute: preview has no impacted torrents.');
+					return;
+				}
+
+				pushLog('info',
+					'Starting ' + action.toUpperCase() + ' on ' + impactedRows.length + ' impacted torrent(s).'
+				);
+
+				if (state.previewMode) {
+					pushLog('success', 'Preview mode is enabled. No changes were written.');
+					completeProgress('execute', 'Skipped: preview mode enabled');
+					return;
+				}
+
+				var plan = createExecutionPlan(action, impactedRows);
+				startProgress('execute', plan.totalItems, plan.totalBatches, 'Preparing execution plan');
+				pushLog(
+					'info',
+					'Execution plan: ' +
+						plan.description +
+						' | items=' +
+						plan.totalItems +
+						' | batches=' +
+						plan.totalBatches +
+						'.'
+				);
+
+				if (plan.totalBatches === 0) {
+					completeProgress('execute', 'No batch to run');
+					pushLog('warn', 'No executable batch was produced by current inputs.');
+					return;
+				}
+
+				function reportExecutionBatch(payload) {
+					var progress = state.progress.execute;
+					var upcomingGlobalBatch = Math.min(progress.totalBatches, progress.doneBatches + 1);
+					var detail =
+						'Exec batch ' +
+						upcomingGlobalBatch +
+						'/' +
+						progress.totalBatches +
+						' | ' +
+						payload.phase +
+						' | local ' +
+						payload.localBatchIndex +
+						'/' +
+						payload.localBatchCount +
+						' | ' +
+						payload.batchItems +
+						' torrents';
+
+					advanceProgress('execute', payload.batchItems, payload.phase, detail);
+					setStatus('Executing batch ' + upcomingGlobalBatch + '/' + progress.totalBatches + '...');
+					pushLog('info', detail + '.');
+				}
+
+				setBusy(true);
+				setStatus('Executing operation...');
+
+				try {
+					var removeRows = impactedRows.filter(function (row) {
+						return row.toRemove.length > 0;
+					});
+					var addRows = impactedRows.filter(function (row) {
+						return row.toAdd.length > 0;
+					});
+
+					if (action === 'add') {
+						await addTrackersToTorrents(addRows, newTrackers, reportExecutionBatch);
+					} else if (action === 'remove') {
+						await removeTrackers(removeRows, reportExecutionBatch);
+					} else if (action === 'replace') {
+						await removeTrackers(removeRows, reportExecutionBatch);
+						await addTrackersToTorrents(addRows, newTrackers, reportExecutionBatch);
+					} else if (action === 'dedupe') {
+						await removeTrackers(removeRows, reportExecutionBatch);
+						await addTrackersPerRow(addRows, reportExecutionBatch);
+					}
+
+					completeProgress('execute', 'Execution completed');
+
+					pushLog('success',
+						action.toUpperCase() + ' completed on ' + impactedRows.length + ' torrent(s).'
+					);
+
+					state.trackerCache.clear();
+					await refreshCatalog();
+					await buildPreview({ strictValidation: false, silent: true, source: 'post-execute' });
+				} catch (error) {
+					state.progress.execute.phase = 'Execution failed';
+					renderProgress();
+					pushLog('error', 'Execution failed: ' + error.message);
+				} finally {
+					setBusy(false);
+					setStatus('Ready');
+				}
+			}
+
+			function getPresets() {
+				try {
+					var raw = localStorage.getItem(PRESET_KEY);
+					var parsed = raw ? JSON.parse(raw) : [];
+					if (Array.isArray(parsed)) {
+						return parsed;
+					}
+					return [];
+				} catch (_) {
+					return [];
+				}
+			}
+
+			function savePresets(presets) {
+				localStorage.setItem(PRESET_KEY, JSON.stringify(presets));
+			}
+
+			function currentPresetData(name) {
+				return {
+					name: name,
+					operation: ui.operation.value,
+					categories: Array.from(state.selectedCategories),
+					tags: Array.from(state.selectedTags),
+					trackerContains: ui.trackerContains.value,
+					oldTrackers: ui.oldTrackers.value,
+					newTrackers: ui.newTrackers.value,
+				};
+			}
+
+			function renderPresets() {
+				var presets = getPresets();
+				ui.presetList.innerHTML = '';
+
+				var emptyOption = document.createElement('option');
+				emptyOption.value = '';
+				emptyOption.textContent = presets.length ? 'Select a preset' : 'No preset yet';
+				ui.presetList.appendChild(emptyOption);
+
+				presets.forEach(function (preset, index) {
+					var option = document.createElement('option');
+					option.value = String(index);
+					option.textContent = preset.name;
+					ui.presetList.appendChild(option);
+				});
+			}
+
+			function savePreset() {
+				var name = (ui.presetName.value || '').trim();
+				if (!name) {
+					pushLog('warn', 'Preset name is required.');
+					return;
+				}
+
+				var presets = getPresets().filter(function (preset) {
+					return preset.name !== name;
+				});
+				presets.unshift(currentPresetData(name));
+				savePresets(presets);
+				renderPresets();
+				ui.presetName.value = '';
+				pushLog('success', 'Preset "' + name + '" saved.');
+			}
+
+			function applyPreset(preset) {
+				ui.operation.value = preset.operation || 'add';
+				ui.trackerContains.value = preset.trackerContains || '';
+				ui.oldTrackers.value = preset.oldTrackers || '';
+				ui.newTrackers.value = preset.newTrackers || '';
+
+				Array.prototype.slice.call(ui.categories.options).forEach(function (option) {
+					option.selected = (preset.categories || []).indexOf(option.value) !== -1;
+				});
+				Array.prototype.slice.call(ui.tags.options).forEach(function (option) {
+					option.selected = (preset.tags || []).indexOf(option.value) !== -1;
+				});
+
+				state.selectedCategories = selectedValues(ui.categories);
+				state.selectedTags = selectedValues(ui.tags);
+				state.trackerContains = ui.trackerContains.value;
+			}
+
+			function loadPreset() {
+				if (!ui.presetList.value) {
+					pushLog('warn', 'Select a preset first.');
+					return;
+				}
+
+				var index = Number(ui.presetList.value);
+				if (Number.isNaN(index)) {
+					pushLog('warn', 'Select a preset first.');
+					return;
+				}
+
+				var presets = getPresets();
+				var preset = presets[index];
+				if (!preset) {
+					pushLog('warn', 'Preset not found.');
+					return;
+				}
+
+				applyPreset(preset);
+				pushLog('success', 'Preset "' + preset.name + '" loaded.');
+			}
+
+			function deletePreset() {
+				if (!ui.presetList.value) {
+					pushLog('warn', 'Select a preset first.');
+					return;
+				}
+
+				var index = Number(ui.presetList.value);
+				if (Number.isNaN(index)) {
+					pushLog('warn', 'Select a preset first.');
+					return;
+				}
+
+				var presets = getPresets();
+				var preset = presets[index];
+				if (!preset) {
+					return;
+				}
+				presets.splice(index, 1);
+				savePresets(presets);
+				renderPresets();
+				pushLog('success', 'Preset "' + preset.name + '" deleted.');
+			}
+
+			function renderLogs() {
+				ui.logList.innerHTML = '';
+				if (state.logs.length === 0) {
+					var empty = document.createElement('div');
+					empty.className = 'qbtx-muted';
+					empty.textContent = 'No log lines yet.';
+					ui.logList.appendChild(empty);
+					return;
+				}
+
+				state.logs.forEach(function (line) {
+					var row = document.createElement('div');
+					row.className = 'qbtx-log-line ' + line.level;
+					row.textContent = '[' + line.time + '] [' + line.level.toUpperCase() + '] ' + line.message;
+					ui.logList.appendChild(row);
+				});
+			}
+
+			function exportLogs() {
+				var lines = state.logs.map(function (line) {
+					return '[' + line.time + '] [' + line.level.toUpperCase() + '] ' + line.message;
+				});
+
+				var blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+				var url = URL.createObjectURL(blob);
+				var anchor = document.createElement('a');
+				anchor.href = url;
+				anchor.download = 'qbt-trackers-toolbox-logs.txt';
+				document.body.appendChild(anchor);
+				anchor.click();
+				anchor.remove();
+				URL.revokeObjectURL(url);
+			}
+
+			function setActiveTab(tabName) {
+				var tabs = document.querySelectorAll('.qbtx-tab');
+				tabs.forEach(function (tab) {
+					var selected = tab.getAttribute('data-tab') === tabName;
+					tab.setAttribute('aria-selected', selected ? 'true' : 'false');
+				});
+
+				var panels = document.querySelectorAll('.qbtx-panel');
+				panels.forEach(function (panel) {
+					panel.classList.remove('active');
+				});
+				document.getElementById('qbtx-panel-' + tabName).classList.add('active');
+			}
+
+			async function refreshCatalog() {
+				setBusy(true);
+				setStatus('Loading catalog...');
+
+				try {
+					var response = await Promise.all([
+						apiGet('/torrents/info'),
+						apiGet('/torrents/categories'),
+						apiGet('/torrents/tags'),
+					]);
+
+					state.torrents = Array.isArray(response[0]) ? response[0] : [];
+					state.categories = Object.keys(response[1] || {}).sort(function (a, b) {
+						return a.localeCompare(b);
+					});
+					state.tags = (Array.isArray(response[2]) ? response[2] : []).sort(function (a, b) {
+						return a.localeCompare(b);
+					});
+					state.trackerCache.clear();
+
+					renderSelect(ui.categories, state.categories, '(no category)');
+					renderSelect(ui.tags, state.tags, '(none)');
+
+					state.selectedCategories.clear();
+					state.selectedTags.clear();
+					state.trackerContains = ui.trackerContains.value;
+
+					ui.metricTorrents.textContent = String(state.torrents.length);
+					ui.metricTargeted.textContent = '0';
+					ui.metricTrackers.textContent = '0';
+
+					setStatus('Catalog loaded');
+					pushLog('success',
+						'Catalog refreshed: ' +
+							state.torrents.length +
+							' torrent(s), ' +
+							state.categories.length +
+							' category(ies), ' +
+							state.tags.length +
+							' tag(s).'
+					);
+				} catch (error) {
+					pushLog('error', 'Unable to refresh catalog: ' + error.message);
+					setStatus('Catalog load failed');
+				} finally {
+					setBusy(false);
+				}
+			}
+
+			function bindEvents() {
+				document.querySelectorAll('.qbtx-tab').forEach(function (tab) {
+					tab.addEventListener('click', function () {
+						setActiveTab(tab.getAttribute('data-tab'));
+					});
+				});
+
+				document.getElementById('qbtx-refresh').addEventListener('click', refreshCatalog);
+
+				document.getElementById('qbtx-build-preview').addEventListener('click', async function () {
+					try {
+						setBusy(true);
+						setStatus('Building preview...');
+						var result = await buildPreview({
+							strictValidation: false,
+							silent: false,
+							source: 'manual',
+						});
+
+						if (result && result.pendingInput) {
+							setStatus('Preview pending required input');
+							pushLog('info',
+								'Preview updated with current filters. Complete required tracker fields to compute impact.'
+							);
+						} else {
+							setStatus('Preview ready');
+							pushLog('success', 'Preview generated.');
+						}
+						setActiveTab('preview');
+					} catch (error) {
+						pushLog('error', error.message);
+					} finally {
+						setBusy(false);
+					}
+				});
+
+				document.getElementById('qbtx-execute').addEventListener('click', executeOperation);
+
+				ui.categories.addEventListener('change', function () {
+					state.selectedCategories = selectedValues(ui.categories);
+					scheduleLivePreview('category change');
+				});
+
+				ui.tags.addEventListener('change', function () {
+					state.selectedTags = selectedValues(ui.tags);
+					scheduleLivePreview('tag change');
+				});
+
+				ui.trackerContains.addEventListener('input', function () {
+					state.trackerContains = ui.trackerContains.value;
+					scheduleLivePreview('tracker filter change');
+				});
+
+				ui.operation.addEventListener('change', function () {
+					scheduleLivePreview('operation change');
+				});
+
+				ui.oldTrackers.addEventListener('input', function () {
+					scheduleLivePreview('old trackers change');
+				});
+
+				ui.newTrackers.addEventListener('input', function () {
+					scheduleLivePreview('new trackers change');
+				});
+
+				ui.previewMode.addEventListener('change', function () {
+					state.previewMode = !!ui.previewMode.checked;
+					pushLog('info', 'Preview mode is now ' + (state.previewMode ? 'enabled' : 'disabled') + '.');
+				});
+
+				ui.previewImpactedOnly.addEventListener('change', renderPreviewTable);
+
+				document.getElementById('qbtx-log-clear').addEventListener('click', function () {
+					state.logs = [];
+					renderLogs();
+				});
+
+				document.getElementById('qbtx-log-export').addEventListener('click', exportLogs);
+
+				document.getElementById('qbtx-preset-save').addEventListener('click', savePreset);
+				document.getElementById('qbtx-preset-load').addEventListener('click', loadPreset);
+				document.getElementById('qbtx-preset-delete').addEventListener('click', deletePreset);
+			}
+
+			async function init() {
+				bindEvents();
+				renderLogs();
+				renderPresets();
+				renderProgress();
+				window.qbtTrackersToolboxDebug = {
+					state: state,
+					buildPreview: buildPreview,
+					refreshCatalog: refreshCatalog,
+				};
+
+				pushLog('info', 'Toolbox initialized.');
+				await refreshCatalog();
+			}
+
+			init();
+		})();
+	</script>
+</div>

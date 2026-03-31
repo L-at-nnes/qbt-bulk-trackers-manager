@@ -1,0 +1,33 @@
+{
+	"name": "qbt-bulk-trackers-manager",
+	"description": "Professional tracker toolbox for qBittorrent WebUI",
+	"version": "2.0.0",
+	"manifest_version": 3,
+	"browser_specific_settings": {
+		"gecko": {
+			"id": "qbt-bulk-trackers-manager@local",
+			"strict_min_version": "121.0"
+		}
+	},
+	"icons": {
+		"16": "images/icon.png",
+		"32": "images/icon.png",
+		"48": "images/icon.png",
+		"128": "images/icon.png"
+	},
+	"content_scripts": [
+		{
+			"js": ["js/url_solver.js"],
+			"matches": [
+				"http://*:*/*",
+				"https://*:*/*"
+			]
+		}
+	],
+	"web_accessible_resources": [
+		{
+			"resources": ["images/icon.png", "pages/tracker.html", "js/content.js"],
+			"matches": ["<all_urls>"]
+		}
+	]
+}
